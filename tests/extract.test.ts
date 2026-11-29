@@ -60,3 +60,8 @@ test('legal "limitation of liability" text is not a limitations deliverable', ()
 test('sentence splitting keeps short lines and splits paragraphs', () => {
   assert.deepEqual(sentences('Students only\nBuild a thing. Then test it.'), ['Students only', 'Build a thing.', 'Then test it.']);
 });
+
+test('submission start from the rules or a "build and submit" line', () => {
+  assert.equal(extract('Submission Period: Nov 2, 2026 (7:00 am Pacific Time) – Dec 11, 2026 (12:00 pm Pacific Time)').start.value, '2026-11-02T15:00:00Z');
+  assert.equal(extract('Build and submit November 8–December 15, 2026.').start.value, '2026-11-08T00:00:00Z');
+});

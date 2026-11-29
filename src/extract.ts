@@ -6,6 +6,7 @@ export type Cited<T> = { value: T; source: string | null };
 
 export type Rules = {
   deadline: Cited<string | null>;           // ISO UTC
+  start: Cited<string | null>;              // ISO UTC, start of the submission period when stated
   studentsOnly: Cited<boolean>;
   orgRequired: Cited<string | null>;        // e.g. "AWS Partner Network (APN)"
   teamMax: Cited<number | null>;
@@ -221,10 +222,27 @@ export function extras(ss: string[]): Rules['extras'] {
   return out;
 }
 
+export function submissionStart(ss: string[]): Cited<string | null> {
+  const sp = find(ss, /Submission Period\s*:/i);
+  const m = sp?.match(/(\w{3,9})\.? (\d{1,2}), (\d{4}) \((\d{1,2}):(\d{2}) ?(am|pm) (Pacific|Eastern) Time\)/i);
+  if (sp && m) {
+    const [, mon, d, y, h, mi, ap, zone] = m;
+    const mIdx = monthIdx(mon!);
+    const off = pacificOffset(Number(y), mIdx, Number(d)) - (zone!.toLowerCase() === 'eastern' ? 3 : 0);
+    return { value: new Date(Date.UTC(Number(y), mIdx, Number(d), to24(Number(h), ap!) + off, Number(mi))).toISOString().replace('.000', ''), source: sp };
+  }
+  // "Build and submit November 8–December 15, 2026."
+  const b = find(ss, /(build|submit)[^.]*\b(\w{3,9}) (\d{1,2})\s*[–-]\s*(\w{3,9}) (\d{1,2}), (\d{4})/i);
+  const mb = b?.match(/\b([A-Z][a-z]{2,8}) (\d{1,2})\s*[–-]\s*([A-Z][a-z]{2,8}) (\d{1,2}), (\d{4})/);
+  if (b && mb && monthIdx(mb[1]!) >= 0) return { value: new Date(Date.UTC(Number(mb[5]), monthIdx(mb[1]!), Number(mb[2]))).toISOString().replace('.000', ''), source: b };
+  return { value: null, source: null };
+}
+
 export function extract(text: string): Rules {
   const ss = sentences(text);
   return {
     deadline: deadline(ss, text),
+    start: submissionStart(ss),
     studentsOnly: studentsOnly(ss),
     orgRequired: orgRequired(ss),
     teamMax: teamMax(ss),
