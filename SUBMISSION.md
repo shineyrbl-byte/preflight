@@ -7,7 +7,7 @@
 **Links**
 - Try it: https://preflight-mu-lake.vercel.app
 - Code: https://github.com/shineyrbl-byte/preflight
-- Video: _(YouTube link)_
+- Video: https://youtu.be/AtX7hpvzTmE (unlisted; this hackathon doesn't require public)
 
 **Image gallery (from ~/Downloads, in order):** preflight-1-cover, 2-the-problem, 3-cited-checklist, 4-unlisted-caught, 5-traps, 6-how-testing-shaped-it
 

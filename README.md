@@ -4,6 +4,8 @@
 
 **Try it → https://preflight-mu-lake.vercel.app** (free, no account; the rules you paste never leave your browser)
 
+**▶️ Demo video (1:39) → https://youtu.be/AtX7hpvzTmE**
+
 Hackathons are lost on fine print:
 - a demo video that's **unlisted** when the rules say **"publicly visible"**
 - a repo with **no licence GitHub can detect**
