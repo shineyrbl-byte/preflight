@@ -1,0 +1,84 @@
+1
+00:00:00,000 --> 00:00:05,524
+Hackathons are lost on fine print. Preflight catches submission mistakes before the judges do.
+
+2
+00:00:06,124 --> 00:00:08,884
+In one week, I nearly fell for three of them.
+
+3
+00:00:08,884 --> 00:00:12,687
+A demo video uploaded as unlisted, when the rules said public.
+
+4
+00:00:12,687 --> 00:00:17,532
+An eligibility clause that limited entry to employees of AWS partner companies.
+
+5
+00:00:17,532 --> 00:00:20,599
+And a private repo rule, right after a public one.
+
+6
+00:00:21,199 --> 00:00:22,856
+Paste the hackathon's rules.
+
+7
+00:00:22,856 --> 00:00:31,908
+Preflight reads them right in your browser, and finds the deadline in your time zone, eligibility, team size, and the repo, video and other requirements.
+
+8
+00:00:31,908 --> 00:00:34,630
+Every item quotes the exact rule it came from.
+
+9
+00:00:35,230 --> 00:00:40,460
+Now add your links. The repo passes: public, MIT licence, created during the event.
+
+10
+00:00:40,460 --> 00:00:45,186
+But the video is unlisted, and these rules say publicly visible on YouTube.
+
+11
+00:00:45,186 --> 00:00:48,148
+Preflight checked it live, and quotes the rule.
+
+12
+00:00:48,748 --> 00:00:50,370
+An older repo fails twice:
+
+13
+00:00:50,370 --> 00:00:55,236
+no licence GitHub can detect, and it was created before the submission period.
+
+14
+00:00:55,236 --> 00:00:57,731
+Each failure says exactly how to fix it.
+
+15
+00:00:58,331 --> 00:01:04,503
+And the trap that nearly got me: rules open only to AWS partner employees, with a private repo.
+
+16
+00:01:04,503 --> 00:01:08,661
+Preflight flags the eligibility clause, and fails a public repo.
+
+17
+00:01:09,261 --> 00:01:15,022
+Testing changed the design. Devpost blocked automated fetching, so pasting became the main input.
+
+18
+00:01:15,022 --> 00:01:23,515
+The first extractor got 83 of 90 fields right on six real hackathons, and fixing its misses taught it that prize conditions aren't entry rules.
+
+19
+00:01:23,515 --> 00:01:28,742
+On the live site, YouTube's bot check made my first version call a public video private.
+
+20
+00:01:28,742 --> 00:01:30,701
+Now it asks, instead of guessing.
+
+21
+00:01:31,301 --> 00:01:37,198
+Preflight. Free, no account, and nothing you paste leaves your browser. Run it before you submit.
+

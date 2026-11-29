@@ -15,6 +15,15 @@ Preflight reads the rules for you, quotes every rule it finds, and checks your a
 
 Built for the **Silicon Valley Buildathon 2026**.
 
+![Preflight](docs/gallery/1-cover.png)
+
+## Gallery
+
+| | |
+|---|---|
+| ![Cited checklist](docs/gallery/3-cited-checklist.png) | ![Unlisted video caught](docs/gallery/4-unlisted-caught.png) |
+| ![Traps](docs/gallery/5-traps.png) | ![How testing shaped it](docs/gallery/6-how-testing-shaped-it.png) |
+
 ## Why I built it
 
 During one week of hackathons I nearly fell for three of these:

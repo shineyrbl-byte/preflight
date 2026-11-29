@@ -3,3 +3,9 @@ dist
 .DS_Store
 .vercel
 corpus/raw/
+video/raw*
+video/panels
+video/seg
+video/*.aiff
+video/*.wav
+video/*.mp4

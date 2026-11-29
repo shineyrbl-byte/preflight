@@ -1,0 +1,8 @@
+Hackathons are lost on fine print. Preflight catches submission mistakes before the judges do.
+In one week, I nearly fell for three of them. A demo video uploaded as unlisted, when the rules said public. An eligibility clause that limited entry to employees of AWS partner companies. And a private repo rule, right after a public one.
+Paste the hackathon's rules. Preflight reads them right in your browser, and finds the deadline in your time zone, eligibility, team size, and the repo, video and other requirements. Every item quotes the exact rule it came from.
+Now add your links. The repo passes: public, MIT licence, created during the event. But the video is unlisted, and these rules say publicly visible on YouTube. Preflight checked it live, and quotes the rule.
+An older repo fails twice: no licence GitHub can detect, and it was created before the submission period. Each failure says exactly how to fix it.
+And the trap that nearly got me: rules open only to AWS partner employees, with a private repo. Preflight flags the eligibility clause, and fails a public repo.
+Testing changed the design. Devpost blocked automated fetching, so pasting became the main input. The first extractor got eighty three of ninety fields right on six real hackathons, and fixing its misses taught it that prize conditions aren't entry rules. On the live site, YouTube's bot check made my first version call a public video private. Now it asks, instead of guessing.
+Preflight. Free, no account, and nothing you paste leaves your browser. Run it before you submit.
