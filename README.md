@@ -4,6 +4,8 @@
 
 **Try it → https://preflight-mu-lake.vercel.app** (free, no account; the rules you paste never leave your browser)
 
+> ✅ **Submitted to the Silicon Valley Buildathon 2026** on 29 Nov 2026. Judges: open the [live app](https://preflight-mu-lake.vercel.app), press **Try an example**, then paste any GitHub repo and YouTube link and press **Run preflight check**. The testing story is under [How testing shaped it](#how-testing-shaped-it) and in [`docs/ITERATIONS.md`](docs/ITERATIONS.md).
+
 **▶️ Demo video (1:39) → https://youtu.be/AtX7hpvzTmE**
 
 Hackathons are lost on fine print:

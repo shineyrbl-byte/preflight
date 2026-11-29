@@ -1,5 +1,7 @@
 # Devpost submission: Silicon Valley Buildathon 2026
 
+> ✅ Submitted 29 Nov 2026 · solo entry · results on 21 Dec 2026.
+
 **Project name:** Preflight
 
 **Tagline:** Catch hackathon submission mistakes before the judges do: paste the rules, and every requirement is quoted and your repo and video are checked live.
