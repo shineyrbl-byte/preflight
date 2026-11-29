@@ -54,6 +54,8 @@ Full log: [`docs/ITERATIONS.md`](docs/ITERATIONS.md).
 | 3 | Fixing the misses | (a) "All members must be students **to qualify**" was a *bonus-prize* condition. (b) Video rules split across lines ("should be less than three (3) minutes", then "must be… made publicly visible on YouTube"). (c) Repo hosts were in a later sentence. (d) "Limitation of liability" legal text looked like a "limitations" deliverable. (e) "a demo or visual walkthrough" never says "video". | Context windows, a prize-condition filter, tighter patterns → **90/90** on these 6 *(tuned, not a generalisation claim)* |
 | 4 | The deployed YouTube check, on public, unlisted and nonexistent videos | **From Vercel's servers YouTube served "confirm you're not a bot"**, which v1 reported as **"video is private"**: a false alarm | Three-tier lookup (YouTube Data API, then the watch page, then oEmbed). When visibility or length can't be verified, it **asks the user to confirm** instead of guessing. |
 
+With a YouTube Data API key on the live site, the same three videos come back exactly: public 2:24, **unlisted** 1:05 (caught), and not found.
+
 Scores: [`docs/accuracy.json`](docs/accuracy.json), from `npm run accuracy`.
 
 ## Run it
@@ -73,7 +75,7 @@ Optional: set `YOUTUBE_API_KEY` (YouTube Data API v3, free quota) in Vercel for 
 - **Built for Devpost-style pages.** Other platforms' wording may be missed, so check "Why" links and anything marked ○.
 - **Small test corpus:** 6 labelled pages, all used for tuning. More held-out pages are needed for an honest accuracy number.
 - **Live checks cover GitHub and YouTube only.** GitLab, Bitbucket and Vimeo links are flagged to check by hand.
-- **Without a YouTube API key,** public and unlisted can't always be told apart from a server, so Preflight asks you to confirm.
+- **YouTube visibility:** the live site uses the YouTube Data API. Self-hosted copies without a key fall back to oEmbed, which can't tell public from unlisted, so Preflight asks you to confirm.
 
 ## Built with
 
