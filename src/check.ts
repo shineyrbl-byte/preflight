@@ -10,7 +10,7 @@ export type RepoFacts =
   | { ok: false; host: string | null; reason: 'not-found-or-private' | 'not-github' | 'bad-url' | 'rate-limited' | 'network' };
 
 export type VideoFacts =
-  | { ok: true; platform: 'YouTube'; id: string; title: string; seconds: number; unlisted: boolean; status: 'OK' }
+  | { ok: true; platform: 'YouTube'; id: string; title: string; seconds: number | null; unlisted: boolean | null; status: 'OK'; source?: string }
   | { ok: false; platform: string | null; reason: 'private' | 'unavailable' | 'bad-url' | 'not-youtube' | 'network'; message?: string };
 
 const fmtMin = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -115,14 +115,20 @@ export function videoItems(r: Rules, url: string, f: VideoFacts | null): Item[] 
     else out.push({ group: g, title: 'Video unavailable', status: 'fail', detail: f.message ?? 'Check the link.', rule: null });
     return out;
   }
-  if (r.video.public.value)
+  if (f.unlisted === null)
+    out.push(r.video.public.value
+      ? { group: g, title: 'Make sure the video is Public (not Unlisted)', status: 'todo', detail: `It plays for anyone with the link ("${f.title}"), but YouTube didn’t let Preflight tell public from unlisted. Check YouTube Studio → Content → Visibility.`, rule: r.video.public.source }
+      : { group: g, title: 'Video plays for anyone with the link', status: 'pass', detail: f.title, rule: null });
+  else if (r.video.public.value)
     out.push(f.unlisted
       ? { group: g, title: 'Video is UNLISTED, but the rules require public', status: 'fail', detail: 'YouTube Studio → Content → Visibility → Public. (An unlisted link plays, but it isn’t “publicly visible”.)', rule: r.video.public.source }
       : { group: g, title: 'Video is public', status: 'pass', detail: f.title, rule: r.video.public.source });
   else
     out.push({ group: g, title: f.unlisted ? 'Video is unlisted (fine here: anyone with the link can watch)' : 'Video is public', status: 'pass', detail: f.title, rule: null });
   const max = r.video.maxMinutes.value;
-  if (max) {
+  if (f.seconds === null) {
+    if (max) out.push({ group: g, title: `Check the length is under ${max} minutes`, status: 'todo', detail: 'YouTube didn’t share the length with Preflight this time.', rule: r.video.maxMinutes.source });
+  } else if (max) {
     const lim = max * 60;
     const about = /\babout\b/i.test(r.video.maxMinutes.source ?? '');
     out.push(f.seconds <= lim

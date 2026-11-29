@@ -54,3 +54,10 @@ test('URL parsing', () => {
   assert.equal(parseVideoUrl('https://youtube.com/shorts/QIpSZ84Xz1k').id, 'QIpSZ84Xz1k');
   assert.equal(parseVideoUrl('https://vimeo.com/123').platform, 'Vimeo');
 });
+
+test('when YouTube hides visibility and length, ask the user instead of guessing', () => {
+  const items = checklist(extract(QNX), '', null, 'https://youtu.be/QIpSZ84Xz1k', vid({ unlisted: null, seconds: null }), now);
+  assert.ok(items.some((i) => i.status === 'todo' && /Public \(not Unlisted\)/.test(i.title)));
+  assert.ok(items.some((i) => i.status === 'todo' && /under 3 minutes/.test(i.title)));
+  assert.deepEqual(fails(items), []);
+});
