@@ -1,0 +1,44 @@
+{
+  "kiroween": {
+    "deadline_utc": "2026-12-04T22:00:00Z",
+    "students_only": false, "org_required": null, "team_max": 3, "new_only": true,
+    "repo": {"required": true, "visibility": "public", "license": true, "hosts": ["GitHub"], "share_with": []},
+    "video": {"required": "yes", "max_minutes": 3, "platforms": ["YouTube"], "public": true},
+    "extras": ["testing access"]
+  },
+  "aws-msp": {
+    "deadline_utc": "2026-12-11T20:00:00Z",
+    "students_only": false, "org_required": "AWS Partner Network (APN)", "team_max": null, "new_only": false,
+    "repo": {"required": true, "visibility": "private", "license": false, "hosts": ["GitHub", "GitLab"], "share_with": ["testing@devpost.com", "aws-msp@amazon.com"]},
+    "video": {"required": "yes", "max_minutes": 3, "platforms": ["YouTube"], "public": true},
+    "extras": ["architecture diagram", "high-level design doc"]
+  },
+  "qnx": {
+    "deadline_utc": "2026-12-15T19:00:00Z",
+    "students_only": false, "org_required": null, "team_max": null, "new_only": true,
+    "repo": {"required": true, "visibility": "public", "license": true, "hosts": ["GitHub", "GitLab", "Bitbucket"], "share_with": []},
+    "video": {"required": "yes", "max_minutes": 3, "platforms": ["YouTube"], "public": true},
+    "extras": ["build and run instructions"]
+  },
+  "green-shift": {
+    "deadline_utc": "2026-12-10T22:00:00Z",
+    "students_only": true, "org_required": null, "team_max": null, "new_only": null,
+    "repo": {"required": false, "visibility": null, "license": false, "hosts": [], "share_with": []},
+    "video": {"required": "or-walkthrough", "max_minutes": null, "platforms": [], "public": false},
+    "extras": ["team members", "limitations"]
+  },
+  "ai-openbuild": {
+    "deadline_utc": "2026-12-11T04:45:00Z",
+    "students_only": true, "org_required": null, "team_max": 5, "new_only": null,
+    "repo": {"required": false, "visibility": null, "license": false, "hosts": [], "share_with": []},
+    "video": {"required": "or-walkthrough", "max_minutes": null, "platforms": [], "public": false},
+    "extras": ["screenshots", "team members", "limitations", "AI disclosure"]
+  },
+  "sv-buildathon": {
+    "deadline_utc": "2026-12-16T04:45:00Z",
+    "students_only": true, "org_required": null, "team_max": null, "new_only": null,
+    "repo": {"required": false, "visibility": null, "license": false, "hosts": [], "share_with": []},
+    "video": {"required": "or-walkthrough", "max_minutes": null, "platforms": [], "public": false},
+    "extras": ["team members", "credit reused assets"]
+  }
+}

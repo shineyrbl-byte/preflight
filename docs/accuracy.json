@@ -1,0 +1,43 @@
+{
+ "when": "2026-11-29T07:32:16.320Z",
+ "ok": 90,
+ "total": 90,
+ "rows": [
+  {
+   "slug": "kiroween",
+   "fields": 15,
+   "correct": 15,
+   "misses": []
+  },
+  {
+   "slug": "aws-msp",
+   "fields": 15,
+   "correct": 15,
+   "misses": []
+  },
+  {
+   "slug": "qnx",
+   "fields": 15,
+   "correct": 15,
+   "misses": []
+  },
+  {
+   "slug": "green-shift",
+   "fields": 15,
+   "correct": 15,
+   "misses": []
+  },
+  {
+   "slug": "ai-openbuild",
+   "fields": 15,
+   "correct": 15,
+   "misses": []
+  },
+  {
+   "slug": "sv-buildathon",
+   "fields": 15,
+   "correct": 15,
+   "misses": []
+  }
+ ]
+}
